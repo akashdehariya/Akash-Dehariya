@@ -3,94 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akash Dehariya</title>
+    <title>Akash Dehariya — Developer, Creator & Editor</title>
+    <meta name="description" content="Official portfolio of Akash Dehariya — Student, Web Developer, App Builder & Content Creator from Seoni, Madhya Pradesh.">
+    <meta name="theme-color" content="#090b0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
 <body>
-    <!-- *************************Navbar************************* -->
-    <header class="header">
-        <a href="#" class="logo">Akash Dehariya</a>
-        <i class='bx bx-menu' id="menu" style='color:#ffffff'></i>
-        <nav class="navbar">
+    <!-- Smooth Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Subtle Ambient Background Glows -->
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <!-- ************************* Navbar ************************* -->
+    <header class="header" id="header">
+        <a href="#home" class="logo">Akash<span>.</span></a>
+        <button class="menu-btn" id="menu" aria-label="Toggle menu" aria-expanded="false">
+            <i class='bx bx-menu'></i>
+        </button>
+        <nav class="navbar" id="navbar">
             <a href="#home" class="active">Home</a>
-            <a href="#about">About Me</a>
+            <a href="#about">About</a>
             <a href="#education">Education</a>
             <a href="#skills">Skills</a>
-            <a href="#contact">Contact Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <!-- *************************Home Section************************* -->
+    <!-- ************************* Home Section ************************* -->
     <section class="home" id="home">
-        <div class="text-content">
-            <h1>I'm</h1>
-            <div class="text-animation">
-                <h2>Student, Developer, Editor & Cracker</h2>
+        <div class="text-content reveal in-view">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                <span>Available for Projects</span>
             </div>
-            <p>HELLO, WELCOME TO MY PROFILE. I AM A STUDENT, CRACKER, WEB DEVELOPER, APP MODDER & EDITOR. THANKS FOR VISITING MY PROFILE ❤️.</p>
+            <h1>Hi, I'm <span class="accent">Akash Dehariya</span></h1>
+            <h2 class="typing-line">
+                <span id="typedRole">Developer &amp; Creator</span><span class="cursor" aria-hidden="true">|</span>
+            </h2>
+            <p>
+                Hello, welcome to my profile! I am a student, web developer, Android app builder &amp; video editor from Seoni, Madhya Pradesh. Thanks for visiting ❤️
+            </p>
+
             <div class="btn-section">
-                <button class="btn">Hire me</button>
-                <button class="btn">Let's Talk</button>
+                <a href="#contact" class="btn btn-primary">
+                    <i class='bx bx-envelope'></i> Hire Me
+                </a>
+                <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+                    <i class='bx bxl-telegram'></i> Join Telegram
+                </a>
             </div>
+
             <div class="social-media">
-                <a href="https://youtube.com/@akash_creation_108"><i class='bx bxl-youtube'></i></a>
-                <a href="https://www.instagram.com/ig.akash_dehariya?igsh=N2Zld2JvczJwbWVz"><i class='bx bxl-instagram'></i></a>
+                <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+                    <i class='bx bxl-telegram'></i>
+                </a>
+                <a href="https://yt.openinapp.co/d9mt0" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                    <i class='bx bxl-youtube'></i>
+                </a>
+                <a href="https://www.instagram.com/ig.akash_dehariya" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <i class='bx bxl-instagram'></i>
+                </a>
+                <a href="https://github.com/akashdehariya" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <i class='bx bxl-github'></i>
+                </a>
             </div>
         </div>
-        <img src="https://raw.githubusercontent.com/akashdehariya/Logo.png/main/Picsart_25-03-02_20-09-53-560.jpg" alt="Logo">
+
+        <div class="hero-media reveal in-view">
+            <div class="avatar-ring">
+                <img src="https://raw.githubusercontent.com/akashdehariya/Logo.png/main/Picsart_25-03-02_20-09-53-560.jpg" alt="Akash Dehariya" loading="eager">
+            </div>
+        </div>
     </section>
 
-    <!-- *************************About Section************************* -->
+    <!-- ************************* About Section ************************* -->
     <section class="about" id="about">
-        <h2 class="title">About <span>Me</span></h2>
-        <img src="https://raw.githubusercontent.com/akashdehariya/Logo.png/main/Picsart_25-03-02_20-09-53-560.jpg" alt="">
-        <div class="text-content2">
-            <h2>Akash Dehariya</h2>
-            <p>HEY, I'M AKASH FROM SEONI, MADHYA PRADESH. I HAVE MANY SKILLS LIKE CODING, WEB DEVELOPMENT, CRACKING, ETC. APART FROM THIS, I AM A STUDENT AND AN EDITOR. I ALSO RUN A YOUTUBE CHANNEL WITH 10K+ SUBSCRIBERS.</p>
-            <button class="btn">Keep Scrolling ⬇️</button>
+        <h2 class="title reveal">About <span>Me</span></h2>
+        <div class="about-grid">
+            <div class="about-media reveal">
+                <div class="avatar-ring small">
+                    <img src="https://raw.githubusercontent.com/akashdehariya/Logo.png/main/Picsart_25-03-02_20-09-53-560.jpg" alt="Akash Dehariya portrait" loading="lazy">
+                </div>
+            </div>
+            <div class="text-content2 reveal">
+                <h3>Akash Dehariya</h3>
+                <p>
+                    Hey, I'm Akash from <strong>Seoni, Madhya Pradesh</strong>. I love coding, web development, Android app building, and creative video editing. I also run a YouTube channel with <strong>10K+ subscribers</strong> and share useful tools &amp; updates on my Telegram channel.
+                </p>
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-num">10K+</span>
+                        <span class="stat-label">YouTube Subs</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">Web</span>
+                        <span class="stat-label">&amp; Android Dev</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">MP</span>
+                        <span class="stat-label">Seoni, India 🇮🇳</span>
+                    </div>
+                </div>
+                <a href="#projects" class="btn btn-primary">Explore My Work <i class='bx bx-down-arrow-alt'></i></a>
+            </div>
         </div>
     </section>
 
-    <!-- *************************Education Section************************* -->
+    <!-- ************************* Education Section ************************* -->
     <section class="education" id="education">
-        <h2 class="title">My <span>Education</span></h2>
+        <h2 class="title reveal">My <span>Education</span></h2>
         <div class="row">
-            <div class="column">
-                <h2>Education</h2>
+            <div class="column reveal">
+                <h3 class="col-heading"><i class='bx bxs-graduation'></i> Journey</h3>
                 <div class="box">
                     <div class="education-content">
                         <div class="content">
-                            <div class="year">2020-21</div>
-                            <h3>High School</h3>
-                            <p>I HAVE COMPLETED MY 10TH STANDARD WITH EXCELLENT MARKS.</p>
+                            <div class="year">2020 - 2021</div>
+                            <h4>High School (10th)</h4>
+                            <p>Completed 10th standard with excellent marks.</p>
                         </div>
                     </div>
                     <div class="education-content">
                         <div class="content">
-                            <div class="year">2022-23</div>
-                            <h3>High Secondary</h3>
-                            <p>I HAVE SUCCESSFULLY COMPLETED MY 12TH CLASS.</p>
+                            <div class="year">2022 - 2023</div>
+                            <h4>Higher Secondary (12th)</h4>
+                            <p>Successfully completed 12th class.</p>
                         </div>
                     </div>
                     <div class="education-content">
                         <div class="content">
-                            <div class="year">2025-Present</div>
-                            <h3>Currently learning and developing</h3>
-                            <p>Working on various projects to improve my skills. And I am also running college.</p>
+                            <div class="year">2025 - Present</div>
+                            <h4>College &amp; Self-Learning</h4>
+                            <p>Building real-world web and Android projects while continuing college studies.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="column">
-                <h2>ADDRESS</h2>
+
+            <div class="column reveal">
+                <h3 class="col-heading"><i class='bx bxs-map'></i> Location &amp; Channels</h3>
                 <div class="box">
                     <div class="education-content">
                         <div class="content">
-                            <div class="year">📍</div>
-                            <h3>I'M FROM</h3>
-                            <p>Seoni, Madhya Pradesh 🇮🇳</p>
+                            <div class="year">📍 Address</div>
+                            <h4>Seoni, Madhya Pradesh</h4>
+                            <p>India 🇮🇳</p>
+                        </div>
+                    </div>
+                    <div class="education-content">
+                        <div class="content">
+                            <div class="year">📢 Official Channel</div>
+                            <h4>Telegram Community</h4>
+                            <p>Get my latest apps, tools, and updates directly on Telegram.</p>
+                            <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" class="inline-link">
+                                <i class='bx bxl-telegram'></i> Join @Starrrr_Link →
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -98,31 +173,114 @@
         </div>
     </section>
 
-    <!-- *************************Contact Section************************* -->
+    <!-- ************************* Skills Section ************************* -->
+    <section class="skills" id="skills">
+        <h2 class="title reveal">My <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <h3><i class='bx bx-code-alt'></i> Development</h3>
+                <div class="skill-item">
+                    <div class="skill-head"><span>HTML / CSS / JavaScript</span><span>90%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-head"><span>Android &amp; App Building</span><span>80%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-head"><span>Python &amp; Automation</span><span>75%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="75%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class='bx bx-palette'></i> Creative &amp; Media</h3>
+                <div class="skill-item">
+                    <div class="skill-head"><span>Video Editing</span><span>92%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="92%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-head"><span>UI / Graphic Design</span><span>82%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="82%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-head"><span>YouTube Content</span><span>88%</span></div>
+                    <div class="bar-side"><div class="bar" data-width="88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ************************* Projects Section ************************* -->
+    <section class="projects" id="projects">
+        <h2 class="title reveal">Featured <span>Projects</span></h2>
+        <div class="projects-grid">
+            <article class="project-card reveal">
+                <div class="project-badge">Android App</div>
+                <h3>UniLoader</h3>
+                <p>Universal photo, video &amp; audio downloader app built with Kotlin, Material 3, yt-dlp &amp; FFmpeg. Supports auto high-quality downloads and in-app updates.</p>
+                <div class="project-actions">
+                    <a href="https://github.com/akashdehariya/UniLoader/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                        <i class='bx bx-download'></i> Download APK
+                    </a>
+                    <a href="https://github.com/akashdehariya/UniLoader" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                        <i class='bx bxl-github'></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-badge telegram-badge">Community</div>
+                <h3>Telegram Hub</h3>
+                <p>Join my Telegram channel for fresh apps, updates, tech resources, and direct announcements before anywhere else.</p>
+                <div class="project-actions">
+                    <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">
+                        <i class='bx bxl-telegram'></i> Join Channel
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ************************* Contact Section ************************* -->
     <section class="contact" id="contact">
-        <h2 class="title">Contact <span>Me</span></h2>
-        <form action="https://api.web3forms.com/submit" method="POST">
+        <h2 class="title reveal">Contact <span>Me</span></h2>
+
+        <div class="connect-pills reveal">
+            <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" class="pill tg"><i class='bx bxl-telegram'></i> Telegram</a>
+            <a href="https://www.instagram.com/ig.akash_dehariya" target="_blank" rel="noopener noreferrer" class="pill ig"><i class='bx bxl-instagram'></i> Instagram</a>
+            <a href="https://yt.openinapp.co/d9mt0" target="_blank" rel="noopener noreferrer" class="pill yt"><i class='bx bxl-youtube'></i> YouTube</a>
+            <a href="https://github.com/akashdehariya" target="_blank" rel="noopener noreferrer" class="pill gh"><i class='bx bxl-github'></i> GitHub</a>
+        </div>
+
+        <form id="contactForm" class="reveal" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="ed90fe7e-115e-4944-984d-3bb5189442dd">
             <div class="input-box">
                 <input type="text" name="Name" required placeholder="Full Name">
-                <input type="email" name="Email" required placeholder="Email">
+                <input type="email" name="Email" required placeholder="Email Address">
             </div>
             <div class="input-box">
                 <input type="tel" name="Number" required placeholder="Mobile Number">
-                <input type="text" name="Subject" required placeholder="Subject For">
+                <input type="text" name="Subject" required placeholder="Subject">
             </div>
-            <textarea name="Message" cols="30" rows="10" placeholder="Message" required></textarea>
-            <input type="submit" value="Send Message" class="btn">
+            <textarea name="Message" rows="6" placeholder="Write your message..." required></textarea>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+                <i class='bx bx-send'></i> Send Message
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
     </section>
 
     <footer>
-        <div class="text">
-            <p>Copyright 2025 by @Akash Dehariya</p>
+        <p>© 2026 <span>Akash Dehariya</span>. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://t.me/Starrrr_Link" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class='bx bxl-telegram'></i></a>
+            <a href="https://www.instagram.com/ig.akash_dehariya" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+            <a href="https://yt.openinapp.co/d9mt0" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+            <a href="#home" class="back-top" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
         </div>
-        <a href="#"><i class='bx bx-up-arrow-alt'></i></a>
     </footer>
 
     <script src="script.js"></script>
 </body>
-                            </html>
+</html>
