@@ -1,30 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bgGrad" cx="50%" cy="46%" r="54%">
-      <stop offset="0%" stop-color="#0d2a20" />
-      <stop offset="55%" stop-color="#081116" />
-      <stop offset="100%" stop-color="#06080d" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;family=Space+Grotesk:wght@700&amp;display=swap');
+      .mono-mark {
+        font-family: 'Space Grotesk', 'Poppins', 'Segoe UI', Arial, sans-serif;
+        font-weight: 700;
+      }
+      .brand-top {
+        font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+        font-weight: 800;
+      }
+      .brand-sub {
+        font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+        font-weight: 700;
+      }
+      .brand-tag {
+        font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+        font-weight: 600;
+      }
+    </style>
+
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#0f2537" />
+      <stop offset="55%" stop-color="#081421" />
+      <stop offset="100%" stop-color="#04080f" />
     </radialGradient>
 
-    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00ff87" />
-      <stop offset="55%" stop-color="#00e676" />
-      <stop offset="100%" stop-color="#229ed9" />
-    </linearGradient>
-
-    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#c9f7e1" />
+    <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#00ff87" />
     </linearGradient>
 
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00ff87" />
-      <stop offset="50%" stop-color="#229ed9" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#00e676" />
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#00ff87" />
+      <stop offset="100%" stop-color="#38bdf8" />
     </linearGradient>
 
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="blur" />
+    <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="25%" stop-color="#38bdf8" />
+      <stop offset="75%" stop-color="#00ff87" />
+      <stop offset="100%" stop-color="#00ff87" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5.5" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -32,69 +54,92 @@
     </filter>
   </defs>
 
-  <!-- Deep circular backdrop -->
+  <!-- Deep Circular Background -->
   <circle cx="256" cy="256" r="256" fill="url(#bgGrad)" />
 
-  <!-- Subtle outer precision rings -->
-  <circle cx="256" cy="256" r="236" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.9" />
-  <circle cx="256" cy="256" r="218" fill="none" stroke="#00e676" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.35" />
+  <!-- Outer Precision Rings -->
+  <circle cx="256" cy="256" r="234" fill="none" stroke="url(#ringGrad)" stroke-width="5" />
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.28" />
 
-  <!-- Minimal top & bottom accent dots -->
-  <circle cx="256" cy="38" r="3.5" fill="#00ff87" opacity="0.85" />
-  <circle cx="256" cy="474" r="3.5" fill="#229ed9" opacity="0.85" />
-
-  <!-- Center Geometric AD Monogram -->
-  <g filter="url(#glow)" transform="translate(-7, -14)">
-    <!-- Letter A (White, sharp apex) -->
-    <path
-      d="M 118 292 L 194 128 L 222 128 L 274 292 L 240 292 L 226 244 L 172 244 L 152 292 Z M 183 216 L 217 216 L 204 166 Z"
-      fill="url(#whiteGrad)"
+  <!-- Perfectly Symmetric < AD /> Mark centered at (256, 206) -->
+  <g filter="url(#softGlow)">
+    <!-- Left bracket < -->
+    <polyline
+      points="126,166 86,206 126,246"
+      fill="none"
+      stroke="url(#cyberGrad)"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     />
 
-    <!-- Diagonal neon slash energy accent across A -->
-    <path d="M 156 232 L 248 192 L 254 206 L 162 246 Z" fill="url(#neonGrad)" opacity="0.95" />
+    <!-- Right slash / -->
+    <line
+      x1="372"
+      y1="158"
+      x2="344"
+      y2="254"
+      stroke="url(#cyberGrad)"
+      stroke-width="12"
+      stroke-linecap="round"
+    />
 
-    <!-- Letter D (Interlocking neon green -> cyan) -->
-    <path
-      d="M 272 128 L 326 128 C 378 128 408 160 408 210 C 408 260 378 292 326 292 L 272 292 Z M 304 158 L 304 262 L 324 262 C 358 262 374 242 374 210 C 374 178 358 158 324 158 Z"
-      fill="url(#neonGrad)"
+    <!-- Right bracket > -->
+    <polyline
+      points="386,166 426,206 386,246"
+      fill="none"
+      stroke="url(#cyberGrad)"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     />
   </g>
 
-  <!-- Crisp glowing divider -->
-  <rect x="148" y="308" width="216" height="2.5" rx="2" fill="url(#neonGrad)" opacity="0.85" />
+  <!-- Dead-center AD letters -->
+  <text
+    x="236"
+    y="243"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-size="108"
+    class="mono-mark"
+  >AD</text>
 
-  <!-- Name Typography -->
+  <!-- Center Fading Gradient Divider -->
+  <rect x="116" y="274" width="280" height="3.5" rx="2" fill="url(#dividerGrad)" />
+
+  <!-- Crisp Centered Brand Name (trailing spacing compensated with dx) -->
   <text
     x="256"
-    y="354"
+    y="326"
     text-anchor="middle"
-    fill="#f5fff9"
-    font-family="Poppins, 'Segoe UI', Roboto, Arial, sans-serif"
-    font-size="31"
-    font-weight="800"
-    letter-spacing="4.2"
+    fill="#f8fafc"
+    font-size="40"
+    letter-spacing="5"
+    dx="2.5"
+    class="brand-top"
   >AKASH</text>
+
   <text
     x="256"
-    y="390"
+    y="364"
     text-anchor="middle"
-    fill="url(#neonGrad)"
-    font-family="Poppins, 'Segoe UI', Roboto, Arial, sans-serif"
-    font-size="23"
-    font-weight="700"
-    letter-spacing="6.5"
+    fill="url(#cyberGrad)"
+    font-size="25"
+    letter-spacing="6"
+    dx="3"
+    class="brand-sub"
   >DEHARIYA</text>
 
-  <!-- Minimal tagline -->
+  <!-- Minimal Tagline -->
   <text
     x="256"
-    y="422"
+    y="404"
     text-anchor="middle"
-    fill="#8fb3a5"
-    font-family="Poppins, 'Segoe UI', Roboto, Arial, sans-serif"
+    fill="#7eb6cc"
     font-size="11.5"
-    font-weight="600"
-    letter-spacing="4"
+    letter-spacing="3.6"
+    dx="1.8"
+    class="brand-tag"
   >DEV • CREATOR</text>
 </svg>
