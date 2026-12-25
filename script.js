@@ -147,3 +147,30 @@ if (contactForm) {
         }
     });
 }
+
+// Hidden background audio: try autoplay immediately, fallback silently to first user interaction
+const bgMusic = document.getElementById('bgMusic');
+if (bgMusic) {
+    bgMusic.volume = 0.65;
+    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    const removeUnlockListeners = () => {
+        unlockEvents.forEach((ev) => window.removeEventListener(ev, tryPlayAudio));
+    };
+
+    const tryPlayAudio = () => {
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+            playPromise
+                .then(() => {
+                    removeUnlockListeners();
+                })
+                .catch(() => {
+                    // Browser blocked autoplay until user interacts — keep listeners active
+                });
+        }
+    };
+
+    tryPlayAudio();
+    unlockEvents.forEach((ev) => window.addEventListener(ev, tryPlayAudio, { passive: true }));
+}
