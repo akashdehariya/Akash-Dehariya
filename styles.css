@@ -191,6 +191,8 @@ section {
     gap: 4rem;
 }
 .text-content {
+    flex: 1 1 0;
+    min-width: 0;
     max-width: 62rem;
 }
 .status-pill {
@@ -342,28 +344,33 @@ section {
     box-shadow: 0 10px 22px rgba(34, 158, 217, 0.35);
 }
 
-/* Profile Avatars */
+/* Profile Avatar (strict 1:1 circle — never squishes into an oval!) */
+.hero-media {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 .avatar-ring {
-    width: clamp(24rem, 28vw, 35rem);
+    flex: 0 0 auto;
+    width: clamp(24rem, 28vw, 34rem);
+    height: clamp(24rem, 28vw, 34rem);
     aspect-ratio: 1 / 1;
-    padding: 0.7rem;
+    padding: 0;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--tg));
-    box-shadow: 0 0 60px rgba(0, 230, 118, 0.22);
+    background: none;
+    box-shadow: 0 0 44px rgba(0, 230, 118, 0.22), 0 0 28px rgba(56, 189, 248, 0.18);
     transition: transform 0.4s var(--ease);
 }
 .avatar-ring:hover {
     transform: scale(1.03);
 }
-.avatar-ring.small {
-    width: clamp(20rem, 22vw, 27rem);
-}
 .avatar-ring img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 50%;
-    border: 4px solid var(--bg);
+    border: none;
     display: block;
 }
 
