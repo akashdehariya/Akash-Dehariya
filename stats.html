@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniLoader Live Stats — Akash Dehariya</title>
+  <meta name="theme-color" content="#070a0f" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a0f;
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f7f5;
+      --muted: #94a3b8;
+      --accent: #00e676;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --pink: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(600px 300px at 85% -60px, rgba(0, 230, 118, 0.14), transparent 70%),
+        radial-gradient(600px 300px at 10% 10%, rgba(34, 211, 238, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.16);
+      border: 1px solid rgba(0, 230, 118, 0.4);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .sub { font-size: 12.5px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: linear-gradient(90deg, var(--indigo), var(--cyan));
+      border: none;
+      color: #fff;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .kpi-val { font-size: 28px; font-weight: 800; line-height: 1.15; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .c-green { color: var(--accent); }
+    .c-cyan { color: var(--cyan); }
+    .c-indigo { color: #a5b4fc; }
+    .c-pink { color: #f472b6; }
+    h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+    .track { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.7s ease; }
+    .f-green { background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+    .f-indigo { background: linear-gradient(90deg, var(--indigo), var(--pink)); }
+    .f-cyan { background: linear-gradient(90deg, var(--cyan), #38bdf8); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    .ver-link { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .meta-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; font-size: 12px; color: var(--muted); margin-top: 6px;
+    }
+    .error { color: #fca5a5; font-size: 13px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">
+          <h1>UniLoader <span>Stats</span></h1>
+          <span class="badge"><span class="dot"></span>LIVE</span>
+        </div>
+        <p class="sub">Anonymous APK download &amp; release analytics for <strong>akashdehariya/UniLoader</strong></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" id="refreshBtn"><i class='bx bx-refresh'></i> Refresh</button>
+        <a class="btn" href="./"><i class='bx bx-home'></i> Home</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card" style="margin:0;">
+        <div class="kpi-val c-green" id="totalDownloads">—</div>
+        <div class="kpi-lbl">Total APK Downloads</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div class="kpi-val c-cyan" id="latestVersion">—</div>
+        <div class="kpi-lbl">Latest Version</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div class="kpi-val c-indigo" id="releaseCount">—</div>
+        <div class="kpi-lbl">Total Releases</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div class="kpi-val c-pink" id="starCount">—</div>
+        <div class="kpi-lbl">GitHub Stars</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class='bx bx-chip' style="color:var(--cyan);"></i> Downloads by APK Type</h2>
+      <div class="bar-row">
+        <div class="bar-head"><span>arm64-v8a (Modern Phones)</span><span class="num" id="cntArm64">0</span></div>
+        <div class="track"><div class="fill f-green" id="barArm64"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>universal (All Phones)</span><span class="num" id="cntUni">0</span></div>
+        <div class="track"><div class="fill f-indigo" id="barUni"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head"><span>armeabi-v7a (Older 32-bit)</span><span class="num" id="cntArm32">0</span></div>
+        <div class="track"><div class="fill f-cyan" id="barArm32"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class='bx bx-bar-chart-alt-2' style="color:var(--accent);"></i> Release Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Date</th>
+              <th>arm64</th>
+              <th>32-bit</th>
+              <th>Universal</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="releaseRows">
+            <tr><td colspan="6" style="color:var(--muted);">Loading live data from GitHub...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta-bar">
+        <span id="statusText">Fetching...</span>
+        <span>Privacy-safe • No personal user data tracked</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class='bx bx-link' style="color:var(--accent);"></i> Quick Links</h2>
+      <div class="links-row">
+        <a class="btn" href="https://github.com/akashdehariya/UniLoader/releases/latest" target="_blank" rel="noopener"><i class='bx bx-download'></i> Latest APK</a>
+        <a class="btn" href="https://github.com/akashdehariya/UniLoader" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub Repo</a>
+        <a class="btn" href="https://t.me/Starrrr_Link" target="_blank" rel="noopener"><i class='bx bxl-telegram'></i> Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'akashdehariya/UniLoader';
+    const els = {
+      total: document.getElementById('totalDownloads'),
+      latest: document.getElementById('latestVersion'),
+      relCount: document.getElementById('releaseCount'),
+      stars: document.getElementById('starCount'),
+      cntArm64: document.getElementById('cntArm64'),
+      cntUni: document.getElementById('cntUni'),
+      cntArm32: document.getElementById('cntArm32'),
+      barArm64: document.getElementById('barArm64'),
+      barUni: document.getElementById('barUni'),
+      barArm32: document.getElementById('barArm32'),
+      rows: document.getElementById('releaseRows'),
+      status: document.getElementById('statusText'),
+      refresh: document.getElementById('refreshBtn'),
+    };
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    async function loadStats() {
+      els.status.textContent = 'Refreshing from GitHub...';
+      els.refresh.disabled = true;
+      try {
+        const [relRes, repoRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`),
+          fetch(`https://api.github.com/repos/${REPO}`)
+        ]);
+        if (!relRes.ok) throw new Error(`GitHub API HTTP ${relRes.status}`);
+        const releases = await relRes.json();
+        const repoInfo = repoRes.ok ? await repoRes.json() : {};
+
+        let grandTotal = 0, sumArm64 = 0, sumArm32 = 0, sumUni = 0;
+        const htmlRows = [];
+
+        for (const r of releases) {
+          let arm64 = 0, arm32 = 0, uni = 0, other = 0;
+          for (const a of (r.assets || [])) {
+            const n = (a.name || '').toLowerCase();
+            const c = a.download_count || 0;
+            if (n.includes('arm64')) arm64 += c;
+            else if (n.includes('armeabi')) arm32 += c;
+            else if (n.includes('universal')) uni += c;
+            else other += c;
+          }
+          const rowTotal = arm64 + arm32 + uni + other;
+          grandTotal += rowTotal;
+          sumArm64 += arm64;
+          sumArm32 += arm32;
+          sumUni += uni;
+
+          htmlRows.push(`
+            <tr>
+              <td><a class="ver-link" href="${r.html_url}" target="_blank" rel="noopener">${r.tag_name}</a></td>
+              <td style="color:var(--muted);">${fmtDate(r.published_at)}</td>
+              <td class="num">${arm64}</td>
+              <td class="num">${arm32}</td>
+              <td class="num">${uni}</td>
+              <td class="num c-green">${rowTotal}</td>
+            </tr>
+          `);
+        }
+
+        els.total.textContent = grandTotal.toLocaleString();
+        els.latest.textContent = releases[0]?.tag_name || '—';
+        els.relCount.textContent = releases.length;
+        els.stars.textContent = (repoInfo.stargazers_count ?? 0).toLocaleString();
+
+        const denom = Math.max(1, grandTotal);
+        els.cntArm64.textContent = `${sumArm64} (${Math.round(sumArm64 * 100 / denom)}%)`;
+        els.cntUni.textContent = `${sumUni} (${Math.round(sumUni * 100 / denom)}%)`;
+        els.cntArm32.textContent = `${sumArm32} (${Math.round(sumArm32 * 100 / denom)}%)`;
+        els.barArm64.style.width = `${(sumArm64 * 100 / denom).toFixed(1)}%`;
+        els.barUni.style.width = `${(sumUni * 100 / denom).toFixed(1)}%`;
+        els.barArm32.style.width = `${(sumArm32 * 100 / denom).toFixed(1)}%`;
+
+        els.rows.innerHTML = htmlRows.length
+          ? htmlRows.join('')
+          : '<tr><td colspan="6" style="color:var(--muted);">No releases found.</td></tr>';
+        els.status.textContent = `Updated at ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        els.rows.innerHTML = `<tr><td colspan="6" class="error">Failed to load stats: ${err.message}</td></tr>`;
+        els.status.textContent = 'Error loading stats';
+      } finally {
+        els.refresh.disabled = false;
+      }
+    }
+
+    els.refresh.addEventListener('click', loadStats);
+    loadStats();
+  </script>
+</body>
+</html>
