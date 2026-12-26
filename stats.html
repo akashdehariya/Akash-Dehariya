@@ -205,15 +205,30 @@
     <div class="card">
       <h2><i class='bx bx-link' style="color:var(--accent);"></i> Quick Links</h2>
       <div class="links-row">
-        <a class="btn" href="https://github.com/akashdehariya/UniLoader/releases/latest" target="_blank" rel="noopener"><i class='bx bx-download'></i> Latest APK</a>
-        <a class="btn" href="https://github.com/akashdehariya/UniLoader" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub Repo</a>
+        <a class="btn" id="latestApkLink" href="https://github.com/akashdehariya/UniLoader/releases/latest" target="_blank" rel="noopener"><i class='bx bx-download'></i> Latest APK</a>
+        <a class="btn" id="repoLink" href="https://github.com/akashdehariya/UniLoader" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub Repo</a>
         <a class="btn" href="https://t.me/Starrrr_Link" target="_blank" rel="noopener"><i class='bx bxl-telegram'></i> Telegram</a>
       </div>
     </div>
   </div>
 
   <script>
-    const REPO = 'akashdehariya/UniLoader';
+    const ALLOWED_REPOS = {
+      'UniLoader': 'UniLoader',
+      'BugScanX-Pro': 'BugScanX Pro'
+    };
+    const requestedRepo = new URLSearchParams(window.location.search).get('repo') || 'UniLoader';
+    const REPO_NAME = ALLOWED_REPOS[requestedRepo] ? requestedRepo : 'UniLoader';
+    const APP_TITLE = ALLOWED_REPOS[REPO_NAME];
+    const REPO = `akashdehariya/${REPO_NAME}`;
+
+    document.title = `${APP_TITLE} Live Stats — Akash Dehariya`;
+    const h1El = document.querySelector('header h1');
+    if (h1El) h1El.innerHTML = `${APP_TITLE} <span>Stats</span>`;
+    const subEl = document.querySelector('header .sub');
+    if (subEl) subEl.innerHTML = `Anonymous APK download &amp; release analytics for <strong>${REPO}</strong>`;
+    document.getElementById('latestApkLink').href = `https://github.com/${REPO}/releases/latest`;
+    document.getElementById('repoLink').href = `https://github.com/${REPO}`;
     const els = {
       total: document.getElementById('totalDownloads'),
       latest: document.getElementById('latestVersion'),
